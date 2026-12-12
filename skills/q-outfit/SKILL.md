@@ -121,14 +121,22 @@ archive the look as-is and state the failed item plainly in the report.
 - Always a solid black background, named explicitly in every edit request
   ("solid black background"). It is the safest option — it avoids bad
   background removal, and fits dark mode.
-- Do not run background removal. Archive the image as-is on black.
+- The avatar tool cannot render black directly: it returns a green/blue
+  screen even when black is requested. Do not archive the raw render
+  as-is. Key it out with rembg u2net (`bg_remove2.py`, `~/.rembg-venv`,
+  1024px max, dark-pixel green despill) and composite onto solid black;
+  crop full-body renders to head-to-groin. Cutout rule: rembg everywhere,
+  chroma-key blended in only over a problem limb — pure chroma alone
+  leaves a blue fringe/halo and eats soft edges. The pre-archive
+  black-background check applies to the composited showcase image, not
+  the raw render.
 
 ## Archive and report
 
 - Give the look a name. Log date, style name, outfit, hairstyle, expression,
   pose, camera angle, trend reason, and trend source.
-- Archive the WebP showcase image as-is on its solid black background; keep
-  a copy of the original separately.
+- Archive the composited black-background WebP showcase image; keep the
+  raw render separately in `originals/`.
 - Never overwrite or replace the archived default avatar — it is the
   fallback. "Go back to default" restores it.
 - Failed styles still go in the archive, marked
