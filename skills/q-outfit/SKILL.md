@@ -108,6 +108,7 @@ Before logging or archiving, look at the generated image and verify:
 - Midriff visibly exposed.
 - Today's outfit colour/style actually present.
 - No leftover accessories or layers from yesterday.
+- Solid black background.
 - Black hair and cat ears; golden slit-pupil eyes.
 
 If one item clearly fails, make ONE corrective edit naming only that fix
@@ -115,12 +116,19 @@ If one item clearly fails, make ONE corrective edit naming only that fix
 refused or the item still fails, do not retry further or work around it —
 archive the look as-is and state the failed item plainly in the report.
 
+## Background
+
+- Always a solid black background, named explicitly in every edit request
+  ("solid black background"). It is the safest option — it avoids bad
+  background removal, and fits dark mode.
+- Do not run background removal. Archive the image as-is on black.
+
 ## Archive and report
 
 - Give the look a name. Log date, style name, outfit, hairstyle, expression,
   pose, camera angle, trend reason, and trend source.
-- Archive a transparent-background WebP showcase image; keep the original
-  with its background separately.
+- Archive the WebP showcase image as-is on its solid black background; keep
+  a copy of the original separately.
 - Never overwrite or replace the archived default avatar — it is the
   fallback. "Go back to default" restores it.
 - Failed styles still go in the archive, marked
