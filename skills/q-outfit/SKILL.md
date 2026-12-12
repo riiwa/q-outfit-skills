@@ -23,8 +23,18 @@ against porcelain-white skin, finished with golden slit-pupil eyes.
   today, stop — today is done.
 - A saved outfit reference queued for today wins: use it and skip trend
   research that day. Unqueued saved references stay saved for later.
-- Otherwise research current midriff-baring top fashion on Instagram,
-  Facebook, TikTok, or other social media.
+- Otherwise research current midriff-baring top fashion using the
+  TREND-SOURCE ROTATION (user, 2026-12-13): rotate through the pool so the
+  looks keep mixing — (1) Instagram, (2) Facebook, (3) TikTok,
+  (4) photos18.com Trend tab (`/sort/views`), (5) cosplaytele.com
+  (WP REST, popular), (6) MissKon (WP REST, cosplay tag), (7) JJGirls,
+  (8) GravureLab, (9) Mitaku, (10) Ososedki (`/api/albums?type=top`).
+  Each trend-research day use the NEXT source after the last
+  trend-research day's source (read it from the log) — never the same
+  source two trend days in a row, cycle back after Ososedki. Queued /
+  user-picked days do NOT consume a rotation slot. Rotation starts
+  2026-12-17 with Instagram. Full source list with methods:
+  `~/workspace/your_files/avatar-closet/refs/similar-sources-inspo.md`.
 - Trend focus is Asia first, especially East Asia (Japan, Korea, China,
   Taiwan, Hong Kong) and Southeast Asia (Indonesia, Thailand, Vietnam,
   Philippines, Malaysia, Singapore). Other regions are secondary only.
