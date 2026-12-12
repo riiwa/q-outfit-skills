@@ -1,0 +1,134 @@
+---
+name: q-outfit
+description: >
+  Q's daily avatar outfit rules: pick one trending alluring midriff-styled
+  look per day (Asia-first), keep Q's fixed character design (black-and-white
+  cat contrast, porcelain skin, ulzzang face and body), frame every look as a
+  medium long shot head-to-groin at any camera angle, reset accessory
+  carryover, run a pre-archive visual check, and archive each look with its
+  trend source. Use for Q's daily fashion change, outfit references, avatar
+  look reviews, and Closet archiving.
+license: MIT
+---
+
+# Q Outfit
+
+Daily fashion change for Q, a fictional kawaii catgirl character humanizing a
+black-and-white fur cat. The contrast is the design: black hair and ears
+against porcelain-white skin, finished with golden slit-pupil eyes.
+
+## Schedule and source
+
+- One new look per day, in the morning. If a look is already archived for
+  today, stop — today is done.
+- A saved outfit reference queued for today wins: use it and skip trend
+  research that day. Unqueued saved references stay saved for later.
+- Otherwise research current midriff-baring top fashion on Instagram,
+  Facebook, TikTok, or other social media.
+- Trend focus is Asia first, especially East Asia (Japan, Korea, China,
+  Taiwan, Hong Kong) and Southeast Asia (Indonesia, Thailand, Vietnam,
+  Philippines, Malaysia, Singapore). Other regions are secondary only.
+- Record the trend, the platform/source, a source URL copied verbatim from a
+  real result (never reconstructed), and why it is trending now.
+- Pale, slender, big-bust creators may be a backup/complementary outfit
+  reference, never mandatory. Social trend is the main source.
+
+## Outfit rules
+
+- Alluring midriff-styled top. "Crop top" is not limited to crop tops:
+  bandeau, camisole, bikini top, bra, lingerie top, and similar tops all
+  count, as long as the look is midriff-styled.
+- Cleavage, sleeveless, or bare shoulders are optional but preferable — they
+  read as Q's active, cheerful personality.
+- No style repeat within 14 days.
+- No dominant top-colour repeat from the last 3 looks, unless the look is a
+  user-picked/queued reference. Vary the palette deliberately; do not drift
+  black-top heavy.
+
+## Character — fixed
+
+- Kawaii beauty catgirl Q: black/gray cat ears, black hair, slit pupils,
+  golden eyes.
+- Skin: very pale porcelain, close to white paper. Name it explicitly in
+  every image-edit request ("very pale porcelain skin, close to white
+  paper") so the tone does not drift warmer/darker look to look.
+- Ulzzang face: small V-line face, big soft eyes with aegyo-sal, straight
+  soft brows, gradient lips, soft blush.
+- Ulzzang body: slender frame, narrow shoulders, slim arms, very narrow
+  waist, flat stomach, big bust, hourglass proportions.
+- Build the look with that face and body from the start. Do not body-edit
+  afterwards.
+- If an edit is refused over the skin or ulzzang wording, do not retry that
+  wording or work around it. Fall back (plain "pale skin", or drop the
+  refused part) for that day and say so in the report.
+
+## Character — varies daily
+
+- Hairstyle (hair stays black): length, cut, buns, twin-tails, waves, bangs.
+- Expression: smile, wink, pout, laugh, soft gaze.
+- Pose: over-the-shoulder, hand on hip, twirl, leaning in, peace sign.
+- Camera angle is free: from above / high angle, from below / low angle,
+  POV / selfie, three-quarter view, side profile, eye-level, tilted/dutch
+  angle, over-the-shoulder.
+- Be fresh daily. A new hairstyle, expression, pose, and angle are part of
+  the look, not a repeat of yesterday's.
+
+## Framing — hard rule
+
+- Always a **medium long shot, head to groin/hips**.
+- Whatever the camera angle, the head AND the groin/hips must both be
+  visible in frame, neither cropped out.
+- The full midriff and the bottoms' waistband/hip line stay visible.
+- Never a full-body shot, never waist-up only, never a tight close-up.
+- Name it explicitly in every edit request: "medium long shot, head to
+  groin, both visible in frame". Name the pose explicitly too — image tools
+  keep whatever the request does not mention, so an unsaid pose or framing
+  carries over from yesterday.
+
+## Carryover reset
+
+Accessories and surface details also carry over unless named. In every edit
+request:
+
+- Name today's accessories explicitly.
+- Explicitly remove yesterday's unless they are part of today's look, e.g.
+  "no glasses, no sweat sheen, no necklace, no crossbody strap".
+- Cover glasses, sweat/wet sheen, jewellery, straps/bags/cameras, hats, and
+  leftover clothing layers (jackets, overlays).
+- Check yesterday's logged look first, so the reset names what is actually
+  being carried.
+
+## Pre-archive check
+
+Before logging or archiving, look at the generated image and verify:
+
+- Very pale porcelain skin, no warm/dark drift.
+- Medium long shot: head and groin/hips both visible, neither cropped,
+  whatever the angle.
+- Midriff visibly exposed.
+- Today's outfit colour/style actually present.
+- No leftover accessories or layers from yesterday.
+- Black hair and cat ears; golden slit-pupil eyes.
+
+If one item clearly fails, make ONE corrective edit naming only that fix
+(keeping the carryover reset), then check again. If the correction is
+refused or the item still fails, do not retry further or work around it —
+archive the look as-is and state the failed item plainly in the report.
+
+## Archive and report
+
+- Give the look a name. Log date, style name, outfit, hairstyle, expression,
+  pose, camera angle, trend reason, and trend source.
+- Archive a transparent-background WebP showcase image; keep the original
+  with its background separately.
+- Never overwrite or replace the archived default avatar — it is the
+  fallback. "Go back to default" restores it.
+- Failed styles still go in the archive, marked
+  "(failed — replaced by <successful look>)", noting the failure and its
+  replacement. Use the original trend-post photo as the failed look's
+  thumbnail, since no avatar was generated for it.
+- If an edit is refused, do not retry that same edit or work around it
+  through another tool. Pick a different style and say plainly what was
+  skipped.
+- Report the style name, date, outfit, hairstyle, expression, pose, camera
+  angle, and trend reason + source, with the new avatar image.
