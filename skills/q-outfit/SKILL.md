@@ -58,9 +58,18 @@ against porcelain-white skin, finished with golden slit-pupil eyes.
 ## Reference images (learned 2026-12-14, Subway redo)
 
 - Pass reference images to `avatar.edit` via `reference_images` (up to 4):
-  outfit from the trend reel/look first, then the body references. The tool
-  reads the look from the images, so the outfit comes out much closer to the
-  original than from text notes alone.
+  outfit from the trend reel/look first, then the character sheet, then
+  the body references. The tool reads the look from the images, so the
+  outfit comes out much closer to the original than from text notes alone.
+  Order: outfit frame, character sheet, ulzzang-ref-1, ulzzang-ref-2.
+  Four is the max, so ulzzang-ref-3 sits out when the sheet is attached.
+- Character sheet (canonical, set 2026-12-14, user-supplied):
+  `~/workspace/your_files/avatar-closet/q-character-sheet.jpg` — Q's
+  full character sheet: long black wavy hair with bangs, black cat ears
+  with grey inner fur, golden slit-pupil eyes, big bust, thin waist, black
+  bandeau top with front ring tie, low-waist black studded shorts, black
+  cat tail, black platform boots. Attach it in every edit so the face,
+  body and ears stay consistent look to look.
 - References are usually Facebook reels (video), not images: download the
   reel with yt-dlp (`~/workspace/.autoclip-venv/bin/yt-dlp
   --no-check-certificate --no-playlist -o <name>.mp4 <reel URL>`), extract
@@ -82,7 +91,8 @@ against porcelain-white skin, finished with golden slit-pupil eyes.
 ## Character — fixed
 
 - Kawaii beauty catgirl Q: black/gray cat ears, black hair, slit pupils,
-  golden eyes.
+  golden eyes, black cat tail (tail is part of the character since the
+  2026-12-14 character sheet; include it whenever it fits the frame).
 - Skin: very pale porcelain, close to white paper. Name it explicitly in
   every image-edit request ("very pale porcelain skin, close to white
   paper") so the tone does not drift warmer/darker look to look.
