@@ -178,11 +178,14 @@ archive the look as-is and state the failed item plainly in the report.
   replacement. Use the original trend-post photo as the failed look's
   thumbnail, since no avatar was generated for it.
 - If an edit is refused, do not retry that same edit in the avatar tool.
-  Refusal fallback chain (user, 2026-12-14): if a reference-based edit is
-  refused, try the same edit in ChatGPT's image editor, then in Gemini's
-  image editor (Nano Banana); if still refused, use the last good version
-  as-is and say so plainly. This does NOT cover the 2026-12-05 refused
-  wordings (very pale albino skin / more East Asian ulzzang face wording)
-  — those are never retried anywhere, in any tool.
+  Refusal fallback chain (user, 2026-12-14, narrowed 2026-12-14): if a
+  reference-based edit is refused, try the same edit in Gemini's image
+  editor (Nano Banana); if still refused, use the last good version as-is
+  and say so plainly. The ChatGPT step is unavailable — no OpenAI access
+  (paid), web sign-in route abandoned 2026-12-14 — and HF Spaces are
+  blocked (shared ZeroGPU quota exhausted, token can't reach *.hf.space;
+  reconnect declined 2026-12-14). This does NOT cover the 2026-12-05
+  refused wordings (very pale albino skin / more East Asian ulzzang face
+  wording) — those are never retried anywhere, in any tool.
 - Report the style name, date, outfit, hairstyle, expression, pose, camera
   angle, and trend reason + source, with the new avatar image.
