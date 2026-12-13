@@ -55,6 +55,30 @@ against porcelain-white skin, finished with golden slit-pupil eyes.
   user-picked/queued reference. Vary the palette deliberately; do not drift
   black-top heavy.
 
+## Reference images (learned 2026-12-14, Subway redo)
+
+- Pass reference images to `avatar.edit` via `reference_images` (up to 4):
+  outfit from the trend reel/look first, then the body references. The tool
+  reads the look from the images, so the outfit comes out much closer to the
+  original than from text notes alone.
+- References are usually Facebook reels (video), not images: download the
+  reel with yt-dlp (`~/workspace/.autoclip-venv/bin/yt-dlp
+  --no-check-certificate --no-playlist -o <name>.mp4 <reel URL>`), extract
+  frames with ffmpeg (`fps=1,scale=720:-1`), pick the clearest front-facing
+  frame showing the whole outfit, and save it under
+  `~/workspace/your_files/avatar-closet/refs/frames/`.
+- Body references, always attached alongside the outfit frame:
+  `~/workspace/your_files/avatar-closet/refs/ulzzang-ref-1.jpg`,
+  `ulzzang-ref-2.jpg`, `ulzzang-ref-3.jpg` (user's Pinterest body refs:
+  tall, slender, very slim waist, big bust, hourglass, long midriff).
+- Always verify the reference frame against the saved notes before editing:
+  the notes can be wrong (Dec 14: notes said light-blue SUBWAY tank, the
+  frame showed a white top with red "love star" lettering). Fix the notes
+  when the frame proves them wrong.
+- The tool misreads small text on clothing and invents a word each render
+  ("love star" became "Stardust", then "Sweet"). Name the exact text in the
+  request when it matters.
+
 ## Character — fixed
 
 - Kawaii beauty catgirl Q: black/gray cat ears, black hair, slit pupils,
@@ -153,8 +177,12 @@ archive the look as-is and state the failed item plainly in the report.
   "(failed — replaced by <successful look>)", noting the failure and its
   replacement. Use the original trend-post photo as the failed look's
   thumbnail, since no avatar was generated for it.
-- If an edit is refused, do not retry that same edit or work around it
-  through another tool. Pick a different style and say plainly what was
-  skipped.
+- If an edit is refused, do not retry that same edit in the avatar tool.
+  Refusal fallback chain (user, 2026-12-14): if a reference-based edit is
+  refused, try the same edit in ChatGPT's image editor, then in Gemini's
+  image editor (Nano Banana); if still refused, use the last good version
+  as-is and say so plainly. This does NOT cover the 2026-12-05 refused
+  wordings (very pale albino skin / more East Asian ulzzang face wording)
+  — those are never retried anywhere, in any tool.
 - Report the style name, date, outfit, hairstyle, expression, pose, camera
   angle, and trend reason + source, with the new avatar image.
