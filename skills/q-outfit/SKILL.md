@@ -152,13 +152,17 @@ against porcelain-white skin, finished with golden slit-pupil eyes.
 - Yesterday's logged look is consulted only to check the repeat rules
   (no style repeat within 14 days, no dominant top-colour repeat from
   the last 3 looks).
-- If a stray item still appears, the pre-archive check catches it — pick
-  a different candidate, or regenerate once naming only the fix.
+- If a stray item still appears, the pre-archive check catches it —
+  regenerate once naming only the fix.
 
 ## Pre-archive check
 
-Before logging or archiving, read every candidate and run the check on
-each:
+**Single generation (user, 2026-12-14, to save tokens):** every
+`avatar.create` call generates ONE candidate only — no multi-option
+batches. Read that single candidate and run the check on it.
+
+Before logging or archiving, read the candidate and run the check on
+it:
 
 - Very pale porcelain skin, no warm/dark drift.
 - Medium long shot: head and groin/hips both visible, neither cropped,
@@ -170,11 +174,11 @@ each:
 - Solid black background.
 - Black hair and cat ears; golden slit-pupil eyes.
 
-Pick the best candidate that passes the check and activate it with
-`avatar.set` using its candidate_id. If one item clearly fails on all
-candidates, regenerate once with `avatar.create` naming only that fix,
-then pick the best. If it still fails, do not regenerate further —
-archive the best as-is and state the failed item plainly in the report.
+If the candidate passes the check, activate it with `avatar.set` using
+its candidate_id. If one item clearly fails, regenerate once with
+`avatar.create` naming only that fix, then take the best. If it still
+fails, do not regenerate further — archive the best as-is and state the
+failed item plainly in the report.
 
 ## Background
 
