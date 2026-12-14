@@ -55,45 +55,49 @@ against porcelain-white skin, finished with golden slit-pupil eyes.
   user-picked/queued reference. Vary the palette deliberately; do not drift
   black-top heavy.
 
-## Reference images (learned 2026-12-14, Subway redo)
+## Reference images — fresh build every time (changed 2026-12-14)
 
-- Pass reference images to `avatar.edit` via `reference_images` (up to 4):
-  the character sheet is the focus in every edit — attach it every time.
-  When the reference is a trend reel/look, pass its frame first (outfit
-  from the frame), then the character sheet (face, body and ears from the
-  sheet). Order: outfit frame, character sheet.
+- Every day is a fresh build, not an edit of the current avatar. Use
+  `avatar.create` with one composite reference image — a fresh build
+  never reads yesterday's avatar, so nothing from yesterday can carry
+  over. Do NOT use `avatar.edit` for the daily look: edit starts from
+  the current avatar and drags yesterday's accessories along.
+- Build the composite with
+  `~/workspace/your_files/avatar-closet/work/make_ref_composite.py
+  <best-outfit-frame> [--extra <image>]`: panels left to right are the
+  best outfit frame, then the character sheet, then an optional extra
+  panel. The outfit comes from the frame, the face/body/ears/tail from
+  the sheet. Default output:
+  `~/workspace/your_files/avatar-closet/refs/ref-composite.jpg`.
+  Pass that single composite as `reference_image` to `avatar.create`.
 - Character sheet (canonical, set 2026-12-14, user-supplied):
   `~/workspace/your_files/avatar-closet/q-character-sheet.jpg` — Q's
   full character sheet: long black wavy hair with bangs, black cat ears
   with grey inner fur, golden slit-pupil eyes, big bust, thin waist, black
   bandeau top with front ring tie, low-waist black studded shorts, black
-  cat tail, black platform boots. Attach it in every edit so the face,
+  cat tail, black platform boots. It is in every composite, so the face,
   body and ears stay consistent look to look.
-- The ulzzang body references (`~/workspace/your_files/avatar-closet/
-  refs/ulzzang-ref-1.jpg`, `ulzzang-ref-2.jpg`, `ulzzang-ref-3.jpg`,
-  user's Pinterest body refs: tall, slender, very slim waist, big bust,
-  hourglass, long midriff) and the face close-up
-  (`refs/q-face-ref.jpg`, cropped from the sheet's center portrait) are
-  attached only every now and then, when the body or face needs extra
-  anchoring — not by default, and never all at once (4 references max).
 - References are usually Facebook reels (video), not images: download the
   reel with yt-dlp (`~/workspace/.autoclip-venv/bin/yt-dlp
   --no-check-certificate --no-playlist -o <name>.mp4 <reel URL>`), extract
   frames with ffmpeg (`fps=1,scale=720:-1`), pick the clearest front-facing
   frame showing the whole outfit, and save it under
-  `~/workspace/your_files/avatar-closet/refs/frames/`.
-- Body references, attached only every now and then, when the body needs
-  extra anchoring — not by default:
-  `~/workspace/your_files/avatar-closet/refs/ulzzang-ref-1.jpg`,
-  `ulzzang-ref-2.jpg`, `ulzzang-ref-3.jpg` (user's Pinterest body refs:
-  tall, slender, very slim waist, big bust, hourglass, long midriff).
-- Always verify the reference frame against the saved notes before editing:
-  the notes can be wrong (Dec 14: notes said light-blue SUBWAY tank, the
-  frame showed a white top with red "love star" lettering). Fix the notes
-  when the frame proves them wrong.
+  `~/workspace/your_files/avatar-closet/refs/frames/`. That frame is
+  panel 1 of the composite.
+- The ulzzang body references (`~/workspace/your_files/avatar-closet/
+  refs/ulzzang-ref-1.jpg`, `ulzzang-ref-2.jpg`, `ulzzang-ref-3.jpg`,
+  user's Pinterest body refs: tall, slender, very slim waist, big bust,
+  hourglass, long midriff) and the face close-up
+  (`refs/q-face-ref.jpg`, cropped from the sheet's center portrait) are
+  the optional extra panel, added only every now and then when the body
+  or face needs extra anchoring — not by default.
+- Always verify the reference frame against the saved notes before
+  editing: the notes can be wrong (Dec 14: notes said light-blue SUBWAY
+  tank, the frame showed a white top with red "love star" lettering).
+  Fix the notes when the frame proves them wrong.
 - The tool misreads small text on clothing and invents a word each render
-  ("love star" became "Stardust", then "Sweet"). Name the exact text in the
-  request when it matters.
+  ("love star" became "Stardust", then "Sweet"). Name the exact text in
+  the request when it matters.
 
 ## Character — fixed
 
@@ -109,7 +113,7 @@ against porcelain-white skin, finished with golden slit-pupil eyes.
   waist, flat stomach, big bust, hourglass proportions.
 - Build the look with that face and body from the start. Do not body-edit
   afterwards.
-- If an edit is refused over the skin or ulzzang wording, do not retry that
+- If a create is refused over the skin or ulzzang wording, do not retry that
   wording or work around it. Fall back (plain "pale skin", or drop the
   refused part) for that day and say so in the report.
 
@@ -131,43 +135,45 @@ against porcelain-white skin, finished with golden slit-pupil eyes.
   visible in frame, neither cropped out.
 - The full midriff and the bottoms' waistband/hip line stay visible.
 - Never a full-body shot, never waist-up only, never a tight close-up.
-- Name it explicitly in every edit request: "medium long shot, head to
-  groin, both visible in frame". Name the pose explicitly too — image tools
-  keep whatever the request does not mention, so an unsaid pose or framing
-  carries over from yesterday.
+- Name it explicitly in every create request: "medium long shot, head to
+  groin, both visible in frame". Name the pose explicitly too — an unsaid
+  pose or framing defaults to the reference's, so name today's pose and
+  framing every time.
 
-## Carryover — do not point at yesterday's outfit
+## Carryover — none, by construction
 
-- Do NOT name yesterday's outfit or accessories in the edit request.
-  Name today's outfit and accessories only; the character sheet plus
-  today's description define the look.
+- A fresh build starts from the composite reference only, so yesterday's
+  accessories and layers cannot carry over. Do not name removals in the
+  request.
 - Yesterday's logged look is consulted only to check the repeat rules
   (no style repeat within 14 days, no dominant top-colour repeat from
-  the last 3 looks) — never to point at its items in the request.
-- Leftover accessories or layers are caught by the pre-archive visual
-  check instead, not by naming yesterday's items.
+  the last 3 looks).
+- If a stray item still appears, the pre-archive check catches it — pick
+  a different candidate, or regenerate once naming only the fix.
 
 ## Pre-archive check
 
-Before logging or archiving, look at the generated image and verify:
+Before logging or archiving, read every candidate and run the check on
+each:
 
 - Very pale porcelain skin, no warm/dark drift.
 - Medium long shot: head and groin/hips both visible, neither cropped,
   whatever the angle.
 - Midriff visibly exposed.
 - Today's outfit colour/style actually present.
-- No leftover accessories or layers from yesterday.
+- No stray accessories or layers not in today's look.
 - Solid black background.
 - Black hair and cat ears; golden slit-pupil eyes.
 
-If one item clearly fails, make ONE corrective edit naming only that fix,
-then check again. If the correction is
-refused or the item still fails, do not retry further or work around it —
-archive the look as-is and state the failed item plainly in the report.
+Pick the best candidate that passes the check and activate it with
+`avatar.set` using its candidate_id. If one item clearly fails on all
+candidates, regenerate once with `avatar.create` naming only that fix,
+then pick the best. If it still fails, do not regenerate further —
+archive the best as-is and state the failed item plainly in the report.
 
 ## Background
 
-- Always a solid black background, named explicitly in every edit request
+- Always a solid black background, named explicitly in every create request
   ("solid black background"). It is the safest option — it avoids bad
   background removal, and fits dark mode.
 - The avatar tool cannot render black directly: it returns a green/blue
@@ -192,9 +198,9 @@ archive the look as-is and state the failed item plainly in the report.
   "(failed — replaced by <successful look>)", noting the failure and its
   replacement. Use the original trend-post photo as the failed look's
   thumbnail, since no avatar was generated for it.
-- If an edit is refused, do not retry that same edit in the avatar tool.
+- If a create is refused, do not retry that same create in the avatar tool.
   Refusal fallback chain (user, 2026-12-14, narrowed 2026-12-14): if a
-  reference-based edit is refused, try the same edit in Gemini's image
+  reference-based create is refused, try the same build in Gemini's image
   editor (Nano Banana); if still refused, use the last good version as-is
   and say so plainly. The ChatGPT step is unavailable — no OpenAI access
   (paid), web sign-in route abandoned 2026-12-14 — and HF Spaces are
