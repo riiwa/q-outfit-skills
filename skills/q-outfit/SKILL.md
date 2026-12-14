@@ -65,18 +65,24 @@ against porcelain-white skin, finished with golden slit-pupil eyes.
 - Build the composite with
   `~/workspace/your_files/avatar-closet/work/make_ref_composite.py
   <best-outfit-frame> [--extra <image>]`: panels left to right are the
-  best outfit frame, then the character sheet, then an optional extra
-  panel. The outfit comes from the frame, the face/body/ears/tail from
-  the sheet. Default output:
+  best outfit frame, then the current default avatar, then an optional
+  extra panel. The outfit comes from the frame, the face/body/ears/tail
+  from the default avatar. Default output:
   `~/workspace/your_files/avatar-closet/refs/ref-composite.jpg`.
   Pass that single composite as `reference_image` to `avatar.create`.
-- Character sheet (canonical, set 2026-12-14, user-supplied):
-  `~/workspace/your_files/avatar-closet/q-character-sheet.jpg` — Q's
-  full character sheet: long black wavy hair with bangs, black cat ears
-  with grey inner fur, golden slit-pupil eyes, big bust, thin waist, black
-  bandeau top with front ring tie, low-waist black studded shorts, black
-  cat tail, black platform boots. It is in every composite, so the face,
-  body and ears stay consistent look to look.
+- Identity reference (changed 2026-12-14, user): the composite's second
+  panel is the current default avatar
+  (`~/workspace/your_files/avatar-closet/default-avatar.webp` — the
+  front-facing photorealistic default set 2026-12-14), NOT the character
+  sheet. Builds using the sheet as reference kept failing (refusals), so
+  the sheet is never attached to a create. The character sheet
+  (`~/workspace/your_files/avatar-closet/q-character-sheet.jpg`,
+  user-supplied 2026-12-14) stays the canonical design reference — long
+  black wavy hair with bangs, black cat ears with grey inner fur, golden
+  slit-pupil eyes, big bust, thin waist, black bandeau top with front
+  ring tie, low-waist black studded shorts, black cat tail, black
+  platform boots — and the Space keeps its "View character sheet" link,
+  but it is not used as a create reference.
 - References are usually Facebook reels (video), not images: download the
   reel with yt-dlp (`~/workspace/.autoclip-venv/bin/yt-dlp
   --no-check-certificate --no-playlist -o <name>.mp4 <reel URL>`), extract
