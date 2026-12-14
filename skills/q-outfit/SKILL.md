@@ -167,6 +167,15 @@ against porcelain-white skin, finished with golden slit-pupil eyes.
 `avatar.create` call generates ONE candidate only — no multi-option
 batches. Read that single candidate and run the check on it.
 
+**Preview reads (user, 2026-12-14, token saving):** never read a
+full-size render. Downscale every candidate to 512px max side first
+(`work/preview.py <image>`, saves to `work/previews/`) and read the
+preview for the check — skin, framing, outfit, tail and photoreal style
+all read fine at 512px. Full-size read only for a zoomed detail check
+(e.g. suspected doubled tail: crop that region and read the crop).
+Never re-read an image already seen this session — reuse the earlier
+verdict.
+
 Before logging or archiving, read the candidate and run the check on
 it:
 
