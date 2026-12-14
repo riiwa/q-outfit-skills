@@ -111,8 +111,12 @@ against porcelain-white skin, finished with golden slit-pupil eyes.
   soft brows, gradient lips, soft blush.
 - Ulzzang body: slender frame, narrow shoulders, slim arms, very narrow
   waist, flat stomach, big bust, hourglass proportions.
-- Build the look with that face and body from the start. Do not body-edit
-  afterwards.
+- Photorealistic output (user, 2026-12-14): every look is a
+  photorealistic photo-style render, never anime, 3D, cartoon or
+  illustration style. Name it in every create request
+  ("photorealistic"). Pick photorealistic candidates only — if the
+  photorealistic candidates fail another check item (e.g. porcelain
+  skin), regenerate rather than settling for an anime/3D pick.
 - If a create is refused over the skin or ulzzang wording, do not retry that
   wording or work around it. Fall back (plain "pale skin", or drop the
   refused part) for that day and say so in the report.
@@ -162,6 +166,7 @@ each:
 - Midriff visibly exposed.
 - Today's outfit colour/style actually present.
 - No stray accessories or layers not in today's look.
+- Photorealistic style, not anime/3D/cartoon/illustration.
 - Solid black background.
 - Black hair and cat ears; golden slit-pupil eyes.
 
