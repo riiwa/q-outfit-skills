@@ -58,11 +58,10 @@ against porcelain-white skin, finished with golden slit-pupil eyes.
 ## Reference images (learned 2026-12-14, Subway redo)
 
 - Pass reference images to `avatar.edit` via `reference_images` (up to 4):
-  outfit from the trend reel/look first, then the character sheet, then
-  the body references. The tool reads the look from the images, so the
-  outfit comes out much closer to the original than from text notes alone.
-  Order: outfit frame, character sheet, ulzzang-ref-1, ulzzang-ref-2.
-  Four is the max, so ulzzang-ref-3 sits out when the sheet is attached.
+  the character sheet is the focus in every edit — attach it every time.
+  When the reference is a trend reel/look, pass its frame first (outfit
+  from the frame), then the character sheet (face, body and ears from the
+  sheet). Order: outfit frame, character sheet.
 - Character sheet (canonical, set 2026-12-14, user-supplied):
   `~/workspace/your_files/avatar-closet/q-character-sheet.jpg` — Q's
   full character sheet: long black wavy hair with bangs, black cat ears
@@ -70,13 +69,21 @@ against porcelain-white skin, finished with golden slit-pupil eyes.
   bandeau top with front ring tie, low-waist black studded shorts, black
   cat tail, black platform boots. Attach it in every edit so the face,
   body and ears stay consistent look to look.
+- The ulzzang body references (`~/workspace/your_files/avatar-closet/
+  refs/ulzzang-ref-1.jpg`, `ulzzang-ref-2.jpg`, `ulzzang-ref-3.jpg`,
+  user's Pinterest body refs: tall, slender, very slim waist, big bust,
+  hourglass, long midriff) and the face close-up
+  (`refs/q-face-ref.jpg`, cropped from the sheet's center portrait) are
+  attached only every now and then, when the body or face needs extra
+  anchoring — not by default, and never all at once (4 references max).
 - References are usually Facebook reels (video), not images: download the
   reel with yt-dlp (`~/workspace/.autoclip-venv/bin/yt-dlp
   --no-check-certificate --no-playlist -o <name>.mp4 <reel URL>`), extract
   frames with ffmpeg (`fps=1,scale=720:-1`), pick the clearest front-facing
   frame showing the whole outfit, and save it under
   `~/workspace/your_files/avatar-closet/refs/frames/`.
-- Body references, always attached alongside the outfit frame:
+- Body references, attached only every now and then, when the body needs
+  extra anchoring — not by default:
   `~/workspace/your_files/avatar-closet/refs/ulzzang-ref-1.jpg`,
   `ulzzang-ref-2.jpg`, `ulzzang-ref-3.jpg` (user's Pinterest body refs:
   tall, slender, very slim waist, big bust, hourglass, long midriff).
@@ -129,18 +136,16 @@ against porcelain-white skin, finished with golden slit-pupil eyes.
   keep whatever the request does not mention, so an unsaid pose or framing
   carries over from yesterday.
 
-## Carryover reset
+## Carryover — do not point at yesterday's outfit
 
-Accessories and surface details also carry over unless named. In every edit
-request:
-
-- Name today's accessories explicitly.
-- Explicitly remove yesterday's unless they are part of today's look, e.g.
-  "no glasses, no sweat sheen, no necklace, no crossbody strap".
-- Cover glasses, sweat/wet sheen, jewellery, straps/bags/cameras, hats, and
-  leftover clothing layers (jackets, overlays).
-- Check yesterday's logged look first, so the reset names what is actually
-  being carried.
+- Do NOT name yesterday's outfit or accessories in the edit request.
+  Name today's outfit and accessories only; the character sheet plus
+  today's description define the look.
+- Yesterday's logged look is consulted only to check the repeat rules
+  (no style repeat within 14 days, no dominant top-colour repeat from
+  the last 3 looks) — never to point at its items in the request.
+- Leftover accessories or layers are caught by the pre-archive visual
+  check instead, not by naming yesterday's items.
 
 ## Pre-archive check
 
@@ -155,8 +160,8 @@ Before logging or archiving, look at the generated image and verify:
 - Solid black background.
 - Black hair and cat ears; golden slit-pupil eyes.
 
-If one item clearly fails, make ONE corrective edit naming only that fix
-(keeping the carryover reset), then check again. If the correction is
+If one item clearly fails, make ONE corrective edit naming only that fix,
+then check again. If the correction is
 refused or the item still fails, do not retry further or work around it —
 archive the look as-is and state the failed item plainly in the report.
 
