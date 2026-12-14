@@ -105,7 +105,7 @@ against porcelain-white skin, finished with golden slit-pupil eyes.
   golden eyes, black cat tail (tail is part of the character since the
   2026-12-14 character sheet; include it whenever it fits the frame).
 - Skin: very pale porcelain, close to white paper. Name it explicitly in
-  every image-edit request ("very pale porcelain skin, close to white
+  every create request ("very pale porcelain skin, close to white
   paper") so the tone does not drift warmer/darker look to look.
 - Ulzzang face: small V-line face, big soft eyes with aegyo-sal, straight
   soft brows, gradient lips, soft blush.
