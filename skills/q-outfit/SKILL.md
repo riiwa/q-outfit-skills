@@ -17,24 +17,31 @@ Daily fashion change for Q, a fictional kawaii catgirl character humanizing a
 black-and-white fur cat. The contrast is the design: black hair and ears
 against porcelain-white skin, finished with golden slit-pupil eyes.
 
+Canonical rules for the daily avatar run — the daily cron
+(`q-daily-avatar-outfit`) defers to this file; if they disagree, this file
+wins.
+
 ## Schedule and source
 
 - One new look per day, in the morning. If a look is already archived for
   today, stop — today is done.
-- A saved outfit reference queued for today wins: use it and skip trend
-  research that day. Unqueued saved references stay saved for later.
+- Queue: the log's "Saved references" section
+  (`~/workspace/your_files/avatar-closet/avatar-log.md`) is the queue. A
+  reference queued for today wins: use it, skip trend research that day,
+  read its notes file (linked in the log entry) for outfit, pose, framing
+  and source, and mark it worn in the log after the run. Unqueued saved
+  references stay saved for later.
 - Otherwise research current midriff-baring top fashion using the
-  TREND-SOURCE ROTATION (user, 2026-12-13): rotate through the pool so the
-  looks keep mixing — (1) Instagram, (2) Facebook, (3) TikTok,
-  (4) photos18.com Trend tab (`/sort/views`), (5) cosplaytele.com
-  (WP REST, popular), (6) MissKon (WP REST, cosplay tag), (7) JJGirls,
-  (8) GravureLab, (9) Mitaku, (10) Ososedki (`/api/albums?type=top`).
-  Each trend-research day use the NEXT source after the last
-  trend-research day's source (read it from the log) — never the same
-  source two trend days in a row, cycle back after Ososedki. Queued /
-  user-picked days do NOT consume a rotation slot. Rotation starts
-  2026-12-17 with Instagram. Full source list with methods:
-  `~/workspace/your_files/avatar-closet/refs/similar-sources-inspo.md`.
+  TREND-SOURCE ROTATION (user, 2026-12-13): (1) Instagram, (2) Facebook,
+  (3) TikTok, (4) photos18.com Trend tab (`/sort/views`),
+  (5) cosplaytele.com (WP REST, popular), (6) MissKon (WP REST, cosplay
+  tag), (7) JJGirls, (8) GravureLab, (9) Mitaku, (10) Ososedki
+  (`/api/albums?type=top`). Each trend-research day use the NEXT source
+  after the last trend-research day's source (read it from the log) —
+  never the same source two trend days in a row, cycle back after
+  Ososedki. Queued / user-picked days do NOT consume a rotation slot.
+  Rotation starts 2026-12-17 with Instagram. Full source list with
+  methods: `~/workspace/your_files/avatar-closet/refs/similar-sources-inspo.md`.
 - Trend focus is Asia first, especially East Asia (Japan, Korea, China,
   Taiwan, Hong Kong) and Southeast Asia (Indonesia, Thailand, Vietnam,
   Philippines, Malaysia, Singapore). Other regions are secondary only.
@@ -66,8 +73,7 @@ against porcelain-white skin, finished with golden slit-pupil eyes.
   `~/workspace/your_files/avatar-closet/work/make_ref_composite.py
   <best-outfit-frame> [--extra <image>]`: panels left to right are the
   best outfit frame, then the current default avatar, then an optional
-  extra panel. The outfit comes from the frame, the face/body/ears/tail
-  from the default avatar. Default output:
+  extra panel. Default output:
   `~/workspace/your_files/avatar-closet/refs/ref-composite.jpg`.
   Pass that single composite as `reference_image` to `avatar.create`.
 - Identity reference (changed 2026-12-14, user): the composite's second
@@ -77,12 +83,11 @@ against porcelain-white skin, finished with golden slit-pupil eyes.
   sheet. Builds using the sheet as reference kept failing (refusals), so
   the sheet is never attached to a create. The character sheet
   (`~/workspace/your_files/avatar-closet/q-character-sheet.jpg`,
-  user-supplied 2026-12-14) stays the canonical design reference — long
-  black wavy hair with bangs, black cat ears with grey inner fur, golden
-  slit-pupil eyes, big bust, thin waist, black bandeau top with front
-  ring tie, low-waist black studded shorts, black cat tail, black
-  platform boots — and the Space keeps its "View character sheet" link,
-  but it is not used as a create reference.
+  user-supplied 2026-12-14: long black wavy hair with bangs, black cat
+  ears with grey inner fur, golden slit-pupil eyes, big bust, thin waist,
+  black bandeau top with front ring tie, low-waist black studded shorts,
+  black cat tail, black platform boots) stays the canonical design
+  reference and the Space's "View character sheet" link.
 - References are usually Facebook reels (video), not images: download the
   reel with yt-dlp (`~/workspace/.autoclip-venv/bin/yt-dlp
   --no-check-certificate --no-playlist -o <name>.mp4 <reel URL>`), extract
@@ -91,14 +96,12 @@ against porcelain-white skin, finished with golden slit-pupil eyes.
   `~/workspace/your_files/avatar-closet/refs/frames/`. That frame is
   panel 1 of the composite.
 - The ulzzang body references (`~/workspace/your_files/avatar-closet/
-  refs/ulzzang-ref-1.jpg`, `ulzzang-ref-2.jpg`, `ulzzang-ref-3.jpg`,
-  user's Pinterest body refs: tall, slender, very slim waist, big bust,
-  hourglass, long midriff) and the face close-up
-  (`refs/q-face-ref.jpg`, cropped from the sheet's center portrait) are
-  the optional extra panel, added only every now and then when the body
-  or face needs extra anchoring — not by default.
+  refs/ulzzang-ref-1.jpg`, `ulzzang-ref-2.jpg`, `ulzzang-ref-3.jpg`) and
+  the face close-up (`refs/q-face-ref.jpg`) are the optional extra panel,
+  added only every now and then when the body or face needs extra
+  anchoring — not by default.
 - Always verify the reference frame against the saved notes before
-  editing: the notes can be wrong (Dec 14: notes said light-blue SUBWAY
+  building: the notes can be wrong (Dec 14: notes said light-blue SUBWAY
   tank, the frame showed a white top with red "love star" lettering).
   Fix the notes when the frame proves them wrong.
 - The tool misreads small text on clothing and invents a word each render
@@ -214,8 +217,14 @@ failed item plainly in the report.
 
 - Give the look a name. Log date, style name, outfit, hairstyle, expression,
   pose, camera angle, trend reason, and trend source.
-- Archive the composited black-background WebP showcase image; keep the
-  raw render separately in `originals/`.
+- Archive via the Closet Space action `saveLook` (slug `q-s-avatar-closet`):
+  look_date, style_name, outfit, trend_reason, trend_source, source_url
+  (verbatim), tags, image_base64 as `{"$file": "<path to the image>"}`,
+  image_content_type `image/webp`. Showcase is the composited
+  black-background WebP; the raw render stays in `originals/`.
+- After archiving, refresh Coming-next via `updateComingNext` with the full
+  upcoming list (tomorrow through 5 days after; queued refs kind "queued",
+  trend days kind "trend") — never include today or past dates.
 - Never overwrite or replace the archived default avatar — it is the
   fallback. "Go back to default" restores it.
 - Failed styles still go in the archive, marked
@@ -223,14 +232,16 @@ failed item plainly in the report.
   replacement. Use the original trend-post photo as the failed look's
   thumbnail, since no avatar was generated for it.
 - If a create is refused, do not retry that same create in the avatar tool.
-  Refusal fallback chain (user, 2026-12-14, narrowed 2026-12-14): if a
-  reference-based create is refused, try the same build in Gemini's image
-  editor (Nano Banana); if still refused, use the last good version as-is
-  and say so plainly. The ChatGPT step is unavailable — no OpenAI access
-  (paid), web sign-in route abandoned 2026-12-14 — and HF Spaces are
-  blocked (shared ZeroGPU quota exhausted, token can't reach *.hf.space;
-  reconnect declined 2026-12-14). This does NOT cover the 2026-12-05
-  refused wordings (very pale albino skin / more East Asian ulzzang face
-  wording) — those are never retried anywhere, in any tool.
+  Refusal fallback chain (user, 2026-12-14): if a reference-based create is
+  refused, try the same build in Gemini's image editor (Nano Banana) once;
+  if still refused, use the last good version as-is and say so plainly.
+  ChatGPT is unavailable (no OpenAI access, paid; web sign-in abandoned
+  2026-12-14) and HF Spaces are blocked (shared ZeroGPU quota exhausted;
+  reconnect declined 2026-12-14) — neither is in the chain. OpenRouter
+  declined 2026-12-14 — not in the chain. The chain does NOT cover the
+  2026-12-05 refused wordings (very pale albino skin / more East Asian
+  ulzzang face wording) — those are never retried anywhere, in any tool.
+  Also never retry the 2026-12-14 refused edit ('Q' text on top + ultra-low
+  shorts with groin line likely visible).
 - Report the style name, date, outfit, hairstyle, expression, pose, camera
   angle, and trend reason + source, with the new avatar image.
