@@ -232,16 +232,22 @@ failed item plainly in the report.
   replacement. Use the original trend-post photo as the failed look's
   thumbnail, since no avatar was generated for it.
 - If a create is refused, do not retry that same create in the avatar tool.
-  Refusal fallback chain (user, 2026-12-14): if a reference-based create is
-  refused, try the same build in Gemini's image editor (Nano Banana) once;
-  if still refused, use the last good version as-is and say so plainly.
-  ChatGPT is unavailable (no OpenAI access, paid; web sign-in abandoned
-  2026-12-14) and HF Spaces are blocked (shared ZeroGPU quota exhausted;
-  reconnect declined 2026-12-14) — neither is in the chain. OpenRouter
-  declined 2026-12-14 — not in the chain. The chain does NOT cover the
-  2026-12-05 refused wordings (very pale albino skin / more East Asian
-  ulzzang face wording) — those are never retried anywhere, in any tool.
-  Also never retry the 2026-12-14 refused edit ('Q' text on top + ultra-low
-  shorts with groin line likely visible).
+  Refusal fallback chain (user, 2026-12-15): first try the TensorArt
+  Qwen-Image 2.1 edit (tool `image_edit_qwen_image_21`, connector
+  `custom.tensorart`, quote the credit cost first — ~0.6 credits): image1
+  is the current default avatar, image2 is the fashion reference frame;
+  5 steps, CFG 1, 1MP 1024×1024, euler / simple; LoRAs QI2.1 6-Step Turbo
+  by Viggle (`1050869303424904665`, weight 1), NSFW LORA Qwen Image 2.1 /
+  V2 (`1050197108830807012`, weight 0.8), BFS Swap
+  (`1060374113295549300`, weight 0.75); Qwen-style prompt — dress Q with
+  image2, change camera angle, fashion, pose, expression. Save the result
+  as PNG RGB (no alpha), output as-is. The showcase still gets the usual
+  rembg key + composite onto solid black. If the Qwen edit is also
+  refused, try the same build in Gemini's image editor (Nano Banana)
+  once; if still refused, use the last good version as-is and say so
+  plainly. ChatGPT is unavailable (no OpenAI access, paid; web sign-in
+  abandoned 2026-12-14) and HF Spaces are blocked (shared ZeroGPU quota
+  exhausted; reconnect declined 2026-12-14) — neither is in the chain.
+  OpenRouter declined 2026-12-14 — not in the chain.
 - Report the style name, date, outfit, hairstyle, expression, pose, camera
   angle, and trend reason + source, with the new avatar image.
