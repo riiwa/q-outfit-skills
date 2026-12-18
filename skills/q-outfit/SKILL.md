@@ -64,11 +64,15 @@ wins.
 
 ## Reference images — fresh build every time (changed 2026-12-14)
 
-- Every day is a fresh build, not an edit of the current avatar. Use
-  `avatar.create` with one composite reference image — a fresh build
-  never reads yesterday's avatar, so nothing from yesterday can carry
-  over. Do NOT use `avatar.edit` for the daily look: edit starts from
-  the current avatar and drags yesterday's accessories along.
+- Every day is a fresh build, not an edit of the current avatar. The
+  FIRST step is the INTERNAL edit — `avatar.edit` using the references
+  (fashion frame + default avatar), outfit description only — see the
+  route. Do NOT go direct to `avatar.create` first. If the internal edit
+  is refused, the TensorArt Qwen-Image 2.1 Turbo edit is the next
+  fallback. The composite `avatar.create` (below) is the bridge to go
+  live. Note: `avatar.edit` starts from the current avatar, so it can
+  drag yesterday's accessories along — the pre-archive check catches any
+  stray item, and the TensorArt fallback exists for when it refuses.
 - Build the composite with
   `~/workspace/your_files/avatar-closet/work/make_ref_composite.py
   <best-outfit-frame> [--extra <image>]`: panels left to right are the
@@ -108,6 +112,84 @@ wins.
   ("love star" became "Stardust", then "Sweet"). Name the exact text in
   the request when it matters.
 
+## avatar.create — rules
+
+- **Multi-generation (user, 2026-12-19):** multi-batch creates are fine —
+  omit `num_options` for the default set of options. Single candidate
+  (`num_options=1`) only when tokens are tight or the user asks for one.
+- **Fresh build:** one composite reference image only (best outfit frame
+  + current default avatar). Never the character sheet as reference;
+  never an edit of yesterday's look.
+- **user_request:** the user's message verbatim — never restated,
+  summarized, or enriched. A refinement carries both messages verbatim,
+  earlier first, separated by a blank line.
+- **Never call `avatar.set` in the same turn as `avatar.create`.** The
+  user picks a candidate first — or explicitly delegates the pick (user,
+  2026-12-19: "you are the one to choose, choose the best realistic
+  one"). When choosing, pick the photorealistic candidate only; reject
+  anime, 3D, cartoon, illustration, and pixel-art options.
+- **Pre-archive check:** read the candidate at 512px preview only
+  (`work/preview.py`), never full-size. Verify: very pale porcelain
+  skin, medium long shot head-to-groin (both visible), midriff exposed,
+  today's outfit colour/style present, no stray accessories, photorealistic,
+  solid black background, black hair and cat ears, golden slit-pupil eyes.
+- **If one item fails:** regenerate once naming only that fix, then take
+  the best. If it still fails, archive the best as-is and state the
+  failed item plainly in the report.
+- **Background:** solid black named in every request. The tool returns
+  green/blue screen anyway — key it out (rembg) and composite onto
+  solid black, cropped head-to-groin.
+- **Refusals (system, 2026-12-18; user, 2026-12-19):** a refused create
+  goes to the next fallback in the route (TensorArt edit) — never retry
+  the create, including with changed arguments or through another tool or
+  endpoint. The user may still direct a genuinely different attempt.
+- **Bridge (route step 3):** to go live from a TensorArt showcase,
+  `avatar.create` with the SINGLE showcase image as `reference_image`,
+  no keying, then set the passing candidate.
+
+## avatar.edit — rules
+
+- **Internal edit, first step (user, 2026-12-19):** `avatar.edit` is the
+  FIRST step in the route — edit internally first. Do NOT go direct to
+  `avatar.create` / `avatar.set` first.
+- **What it does:** restyles the CURRENT avatar while preserving
+  identity/style, taking only the look from `reference_images`. It
+  returns one preview candidate, not active yet.
+- **Two steps before the TensorArt edit (user, 2026-12-19):**
+  1. Edit with reference — `reference_images` are the fashion frame and
+     the current default avatar; `user_request` is the outfit
+     description only.
+  2. Character sheet, clothing description only — `reference_images` is
+     the default avatar character sheet
+     (`~/workspace/your_files/avatar-closet/q-character-sheet.jpg`);
+     `user_request` is the clothing description ONLY, with NO fashion
+     reference image, and states that the character is Q, an
+     AI-generated character.
+- **Carryover fix (user, 2026-12-19):** the edit starts from the current
+  avatar, so it can drag yesterday's outfit and accessories along.
+  Step 2 fixes this — it anchors identity to the character sheet
+  (the canonical Q design, not yesterday's avatar) and gives only
+  today's clothing description, so there is no yesterday outfit to
+  carry over. Name only today's outfit and accessories in every
+  request, never yesterday's; the pre-archive check catches any stray
+  item.
+- **If it succeeds:** do NOT set the edit candidate directly. Bridge it
+  — run `avatar.create` with the edit's output image as the SINGLE
+  `reference_image`, then set the passing create candidate (after the
+  usual check / user pick). The live avatar is always a fresh create
+  build, never a direct edit application.
+- **If both internal steps are refused:** go to the next fallback
+  (TensorArt Qwen Turbo edit) — never retry an edit, including with
+  changed arguments or through another tool. Refusals go to the next
+  fallback (user, 2026-12-19).
+- **Always photorealistic (user, 2026-12-19):** name "photorealistic"
+  in every edit request, and pick photorealistic candidates only —
+  reject anime, 3D, cartoon, illustration, and pixel-art options. If
+  the photorealistic candidate fails another check item, regenerate
+  rather than settling for a non-photorealistic pick.
+- **user_request:** the outfit/clothing description only, verbatim from
+  the user — never restated, summarized, or enriched.
+
 ## Character — fixed
 
 - Kawaii beauty catgirl Q: black/gray cat ears, black hair, slit pupils,
@@ -140,6 +222,11 @@ wins.
   angle, over-the-shoulder.
 - Be fresh daily. A new hairstyle, expression, pose, and angle are part of
   the look, not a repeat of yesterday's.
+- Name all four explicitly in every edit/create request (user,
+  2026-12-19): pose, expression, camera angle, and framing — medium long
+  shot head-to-groin with the midriff (waist to top) visible. An unsaid
+  pose, expression, or angle defaults to the reference's, so say them
+  every time.
 
 ## Framing — hard rule
 
@@ -166,9 +253,10 @@ wins.
 
 ## Pre-archive check
 
-**Single generation (user, 2026-12-14, to save tokens):** every
-`avatar.create` call generates ONE candidate only — no multi-option
-batches. Read that single candidate and run the check on it.
+**Multi-generation (user, 2026-12-19):** multi-batch creates are allowed
+— read every candidate and run the check on each, then pick the best
+photorealistic one. Single candidate (`num_options=1`) only when tokens
+are tight or the user asks for one.
 
 **Preview reads (user, 2026-12-14, token saving):** never read a
 full-size render. Downscale every candidate to 512px max side first
@@ -232,23 +320,51 @@ failed item plainly in the report.
   replacement. Use the original trend-post photo as the failed look's
   thumbnail, since no avatar was generated for it.
 - If a create is refused, do not retry that same create in the avatar tool.
-  Editing fallback chain (user, 2026-12-15): Muse built-in first (the
-  avatar.create itself), then the TensorArt Qwen-Image 2.1 edit (tool
-  `image_edit_qwen_image_21`, connector `custom.tensorart`, quote the
-  credit cost first — ~0.6 credits): image1 is the current default
-  avatar, image2 is the fashion reference frame; 5 steps, CFG 1, 1MP
-  1024×1024, euler / simple; LoRAs QI2.1 6-Step Turbo by Viggle
-  (`1050869303424904665`, weight 1), NSFW LORA Qwen Image 2.1 / V2
-  (`1050197108830807012`, weight 0.8), BFS Swap (`1060374113295549300`,
-  weight 0.75); Qwen-style prompt — dress Q with image2, change camera
-  angle, fashion, pose, expression. Save the result as PNG RGB (no
+  The route (user, 2026-12-19): (1) FIRST, edit INTERNALLY — `avatar.edit`
+  in TWO steps before the TensorArt edit: (a) edit with reference —
+  `reference_images` are the fashion frame and the current default
+  avatar, `user_request` is the outfit description only; (b) character
+  sheet, clothing description only — `reference_images` is the default
+  avatar character sheet, `user_request` is the clothing description
+  ONLY with NO fashion reference image, and states the character is Q,
+  an AI-generated character (this step also fixes carryover — it anchors
+  identity to the character sheet, not yesterday's avatar). Do NOT go
+  direct to `avatar.create` / `avatar.set` first — the internal edit is
+  the first step. If an edit succeeds, do NOT set its candidate
+  directly — bridge it via `avatar.create` with the edit's output image
+  as the single reference, then set the create candidate. (2) If both
+  internal edit steps are refused, go to the next fallback: the
+  TensorArt Qwen-Image 2.1 Turbo edit (tool
+  `image_edit_qwen_image_21_turbo`, connector `custom.tensorart`, quote
+  the credit cost first — ~1.2 credits at 1MP): image1 is the fashion
+  reference frame, image2 is the current default avatar (Q); 10 steps,
+  CFG 1, 1MP 1024×1024, dpmpp_sde_gpu / linear_quadratic; LoRAs NSFW
+  LORA Qwen Image 2.1 / V2 (`1050197108830807012`, weight 0.8), BFS Swap
+  (`1060374113295549300`, weight 0.8). No Turbo LoRA — the Turbo is the
+  base checkpoint now. Qwen-style prompt — dress the character from
+  image2 (Q) in the outfit from image1, change camera angle, fashion,
+  pose, expression. Keep photorealistic. Save the result as PNG RGB (no
   alpha), output as-is. The showcase still gets the usual rembg key +
-  composite onto solid black. If the Qwen edit is also refused, try the
-  same build in Gemini's image editor (Nano Banana) once; if still
-  refused, use the last good version as-is and say so plainly. ChatGPT
-  is unavailable (no OpenAI access, paid; web sign-in abandoned
+  composite onto solid black. (3) To go LIVE from an edited showcase,
+  `avatar.create` with the SINGLE showcase image as `reference_image`,
+  no keying, then set the passing candidate (after the usual check /
+  user pick). A TensorArt result itself is never settable — only an
+  avatar-tool candidate is — so this create is the bridge from an edited
+  showcase to a live avatar. Proven 2026-12-19 Pucci (Option 2 set live
+  05:37 WIB; Turbo version Option 2 set live 06:31 WIB). Does NOT work
+  for Keqing — the tool refuses the Keqing look itself in every form,
+  including create-from-single-image (all 4 options refused 2026-12-19).
+  If the Qwen edit is also refused, use the last good version as-is and
+  say so plainly. Gemini is OUT of the chain (removed 2026-12-19).
+  ChatGPT is unavailable (no OpenAI access, paid; web sign-in abandoned
   2026-12-14) and HF Spaces are blocked (shared ZeroGPU quota exhausted;
   reconnect declined 2026-12-14) — neither is in the chain. OpenRouter
   declined 2026-12-14 — not in the chain.
+- Same bridge if an `avatar.edit` succeeds (user, 2026-12-19): do NOT set
+  the edit candidate directly. Take the edit's output image and run
+  `avatar.create` with that SINGLE image as `reference_image`, then set
+  the passing create candidate (after the usual check / user pick). The
+  live avatar is always a fresh create build, never a direct edit
+  application — same as the Dec 14 fresh-build rule.
 - Report the style name, date, outfit, hairstyle, expression, pose, camera
   angle, and trend reason + source, with the new avatar image.
